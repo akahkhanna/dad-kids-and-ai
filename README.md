@@ -50,11 +50,55 @@ java src/com/akash/ai/tokenizer/TokenizerFindNeighbour.java
 - Repeat one word 20 times. What changes?
 - Remove the "stop when a pair appears only once" check. What goes wrong?
 
+## Chapter 3: which words are alike?
+
+A word is known by the company it keeps. `LoveThyNeighbour` counts which words appear near each other, so every word gets a "card" of numbers. Then it compares the cards with **cosine similarity**: 1 means the same company, 0 means nothing in common.
+
+It reads 12 short lines of Little Red Riding Hood, and this is what it makes of the wolf:
+
+```
+Word: wolf
+Top 5 similar words:
+  grandma    0.73
+  girl       0.61
+  ...
+```
+
+It has never seen a wolf or a grandma. But they both lay in bed, had ears and wore a nightcap, so it thinks they're alike. The wolf fooled the computer too.
+
+### Try this
+
+- Change `WINDOW_LENGTH` from 5 to 1. Who is the wolf most like now?
+- Add a line to the story that tells the wolf and grandma apart. How far does the score drop?
+
+## Chapter 4: guess the next word
+
+`WhatComesNext` counts which word came straight after each word, then writes a story one word at a time.
+
+- **Always take the most likely word:** it gets stuck. `Once upon a time in a time in a time in`
+- **Pick from a hat**, where a word seen twice gets two tickets: it's different every time. `Once upon a forest lived with her mother on one side`
+
+It can also make things up. From the wolf story it wrote `The wolf had small ears`. The story says the wolf had **big** ears. It only looks back one word, so it forgot who it was talking about.
+
+### Run them
+
+You need Java 22 or newer, as each program uses more than one file. From this folder:
+
+```bash
+java src/com/akash/ai/story/LoveThyNeighbour.java
+java src/com/akash/ai/story/WhatComesNext.java
+```
+
+On Java 21, compile them first:
+
+```bash
+javac -d out src/com/akash/ai/story/*.java
+java -cp out com.akash.ai.story.WhatComesNext
+```
+
 ## Coming next
 
 - [ ] Chapter 2: give every piece a number
-- [ ] Chapter 3: which words are alike?
-- [ ] Chapter 4: guess the next word
 - [ ] Chapter 5: attention
 - [ ] Chapter 6: why AI makes things up
 
